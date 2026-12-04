@@ -78,7 +78,7 @@ const SOURCES = {
  forecastCT:{name:'National Weather Service · Hartford forecast',url:'https://forecast.weather.gov/MapClick.php?lat=41.764&lon=-72.674',kind:'Weather'},
  hotelRI:{name:'Hilton · Providence hotel at 21 Atwells Avenue',url:'https://www.hilton.com/en/hotels/pvdprgi-hilton-garden-inn-providence-downtown/',kind:'Hotels'},
  hotelCT:{"name": "IHG · Candlewood Suites Hartford Downtown", "url": "https://www.ihg.com/candlewood/hotels/us/en/hartford/hfdcw/hoteldetail", "kind": "Hotels"},
- pvdPickup:{"name": "PVD · Taxi and rideshare pickup", "url": "https://flyri.com/passengers/taxi-ride-sharing/", "kind": "Trip updates"},
+ riptaFeed:{name:"RIPTA · dated official GTFS schedules",url:"https://www.ripta.com/RIPTA-GTFS.zip",kind:"Transit"},
  cvsRI:{"name": "CVS · Providence Place pharmacy and store", "url": "https://www.cvs.com/store-locator/cvs-pharmacy-locations/Rhode-Island/Providence", "kind": "Trip updates"},
  cvsCT:{"name": "CVS · 150 Washington Street, Hartford", "url": "https://www.cvs.com/store-locator/hartford-ct-pharmacies/150-washington-st-hartford-ct-06106/storeid%3D5263", "kind": "Trip updates"},
  goodwillBins:{"name": "Goodwill · Providence outlet hours", "url": "https://www.goodwillsne.org/goodwill-outlet-locations/", "kind": "Trip updates"},
@@ -121,138 +121,621 @@ const FOOD = [
 ];
 // A stop’s indoor alternative replaces that stop, never its booked transport.
 const DAYS = [
- {
-  "id": "dec-09",
-  "date": "Wed, Dec 9",
-  "city": "Providence",
-  "title": "Arrive and settle in",
-  "sub": "A warm arrival after three flights.",
-  "walk": "Door-to-door rides",
-  "budget": [75, 107],
-  "label": "Arrival day",
-  "route": "PVD → Hilton Garden Inn",
-  "food": ["barley"],
-  "note": "Airport pickup is curb-to-curb. Keep the evening flexible.",
-  stops:[
-   {time:'3:20am CT',title:'Arrive at Corpus Christi airport',type:'Booked travel',duration:'2-hour airport buffer',text:'Target arrival for the supplied 5:20am flight. Arrange transport the night before. Have your sandwich and coffee at home; no Corpus Christi breakfast purchase is budgeted.',place:'Corpus Christi International Airport',cost:'Breakfast at home · $0 trip spending',shot:'Film your bag and the departures board only after checking that no booking code, barcode, or ID is visible.'},
-   {time:'5:20am–3:34pm',title:'CRP → Houston → Chicago → Providence',type:'Booked travel',duration:'All airport times local',text:'UA4187: CRP 5:20am → IAH 6:29am. UA547: IAH 7:20am → ORD 10:10am. UA4664: ORD 11:59am → PVD 3:34pm. Houston connection 51 minutes; Chicago 1h49. Go directly to your next gate at IAH. Buy lunch at ORD after finding the gate; allow $15–20.',cost:'Flights booked · fare not supplied',shot:'Window view and a short terminal establishing shot. Keep strangers, boarding passes, and personal screens out of frame.'},
-   {"time": "4:00–5:15pm", "title": "Taxi or rideshare to the Hilton", "type": "Door-to-door ride", "text": "Collect bags and request a ride from inside the terminal. Use the airport’s signed pickup point. Check-in starts at 3pm.", "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "origin": "Rhode Island T. F. Green International Airport", "mode": "driving", "cost": "Budget $30–45 for one airport ride", "sources": ["pvdPickup", "hotelRI"]},
-   {"time": "6:00–7:30pm", "title": "Dinner at the hotel or delivered", "type": "Food", "text": "Use the hotel restaurant if serving, or order delivery to the lobby. The Malted Barley remains an option by door-to-door ride if you want a sit-down dinner.", "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "cost": "Dinner allowance $23–30; delivery fees vary", "sources": ["hotelRI", "barley"]}
-  ]
- },
- {
-  "id": "dec-10",
-  "date": "Thu, Dec 10",
-  "city": "Providence",
-  "title": "Providence indoors",
-  "sub": "State House if confirmed, Providence Place, student lunch and RISD.",
-  "walk": "Door-to-door rides",
-  "budget": [92, 164],
-  "label": "Museum evening",
-  "route": "Hilton → State House → Providence Place → College Hill → RISD → Hilton",
-  "food": ["east-pockets", "trinity"],
-  "note": "Use a ride between addresses. Keep the mall errand, lunch and RISD as your anchors.",
-  stops:[
-   {"time": "8:15–9:15am", "title": "Breakfast at the hotel", "type": "Food", "text": "Ask about the $10 food-and-beverage credit and eligibility. Budget breakfast if it does not apply.", "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "cost": "$8–15 planning allowance", "sources": ["hotelRI"]},
-   {"time": "9:35–10:00am", "title": "Ride to your confirmed State House tour", "type": "Door-to-door ride", "text": "Your acceptance confirms 10–11am. Aim for the Smith Street entrance around 9:45am for security, then meet outside the first-floor Visitor’s Center.", "place": "Rhode Island State House, 82 Smith St, Providence", "origin": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["statehouse"]},
-   {"time": "11:00am–12:05pm", "title": "Providence Place · shaving cream and souvenir mug", "type": "Door-to-door ride", "text": "Request pickup at the Smith Street entrance when the tour finishes. Use the mall entrance closest to CVS. Buy travel-size shaving cream, then check Starbucks for the Rhode Island mug while inside the mall. CVS stock and price vary. Mall opens at 11am.", "place": "CVS, 39 Providence Place, Providence", "origin": "Rhode Island State House, 82 Smith St, Providence", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["cvsRI", "mall", "starbucksRI"]},
-   {"time": "12:15–1:30pm", "title": "Ride to East Side Pockets for lunch", "type": "Door-to-door ride", "text": "Request a door-to-door ride. Falafel wrap and water are the budget choice. Wait indoors before the next ride.", "place": "East Side Pockets, 278 Thayer St, Providence", "origin": "Providence Place, Providence", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["pocketsMenu", "pocketsHours"], "meal": "east-pockets"},
-   {"time": "1:45–3:30pm · optional", "title": "Goodwill by-the-pound bins", "type": "Shopping", "text": "Swap in the existing Providence outlet if bins are a priority. It is open 9am–6pm Thursday. Request a ride from lunch and a separate ride onward, or return to the hotel for a warm break.", "place": "Goodwill Outlet, 100 Houghton St, Providence", "origin": "East Side Pockets, 278 Thayer St, Providence", "mode": "driving", "cost": "Two short rides if you choose this detour; purchases separate", "sources": ["goodwillBins"]},
-   {"time": "4:40–7:00pm", "title": "Ride to RISD Museum · free after 5pm", "type": "Door-to-door ride", "text": "If coming from the outlet, request pickup there instead. Use the North Main Street entrance and time the drop-off for the 5pm free admission window.", "place": "RISD Museum, 20 North Main St, Providence", "origin": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["risd"]},
-   {"time": "7:00–8:15pm", "title": "Return to the hotel for dinner", "type": "Door-to-door ride", "text": "Order delivery or use the hotel restaurant. If you prefer Trinity Brewhouse, ride there and arrange a second ride back.", "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "origin": "RISD Museum, 20 North Main St, Providence", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["hotelRI", "trinity"]},
-   {"time": "Evening · optional", "title": "Trinity Rep holiday show", "type": "Ticketed alternative", "text": "A Christmas Carol is in its 50th anniversary run at Trinity Rep. Check the performance calendar and seat price before selecting it as an evening alternative. Use curb drop-off and pickup.", "place": "Trinity Rep, 201 Washington St, Providence", "origin": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "mode": "driving", "cost": "Ticket and ride fares extra", "sources": ["pvdCarol"]}
-  ]
- },
- {
-  "id": "dec-11",
-  "date": "Fri, Dec 11",
-  "city": "Providence → Hartford",
-  "title": "Train day, then downtown Hartford",
-  "sub": "Preserve the booked trains and stay warm during the transfer.",
-  "walk": "Door-to-door rides",
-  "budget": [65, 114],
-  "label": "Booked rail",
-  "route": "Hilton → Providence Station → New Haven → Hartford Union Station → Candlewood",
-  "food": ["bears"],
-  "note": "Candlewood Suites Hartford Downtown is booked for Dec 11–14. The hotel is on Market Street in Hartford.",
-  stops:[
-   {"time": "7:30–8:30am", "title": "Breakfast and early checkout", "type": "Hotel", "text": "Eat, pack and wait in the lobby for pickup.", "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "cost": "$8–15 breakfast allowance", "sources": ["hotelRI"]},
-   {"time": "8:45–9:30am", "title": "Ride to Providence Station", "type": "Door-to-door ride", "text": "Request pickup around 8:45am and target the station doors by 9:30am for the 10:01am train.", "place": "Providence Station, 100 Gaspee St, Providence", "origin": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence", "mode": "driving", "cost": "Budget $10–18 per short city ride"},
-   {time:'10:01–11:56am',title:'Northeast Regional 93',type:'Booked travel',duration:'Providence → New Haven',text:'Board your reserved coach train. Keep the Amtrak eTicket available in the app and carry ID. Confirm the track from station displays; track numbers are not fixed in this plan.',cost:'Booked · $93 total for both train segments',shot:'Window scenery and a train exterior after you have confirmed boarding. Never film ticket QR codes.'},
-   {time:'11:56am–1:36pm',title:'Stay inside New Haven Union Station',type:'Connection',duration:'1h40 protected connection',text:'Use the restroom, eat a station sandwich or packed lunch, and check the departure board. Allow $10–15 for lunch. Be ready around 1:05pm and follow boarding announcements for train 56. Do not travel downtown for pizza during this connection.',place:'New Haven Union Station',cost:'Lunch allowance $10–15'},
-   {time:'1:36–2:14pm',title:'Vermonter 56 to Hartford',type:'Booked travel',duration:'38 min',text:'Remain with your bags and get ready before Hartford Union Station. If train 93 runs late, contact Amtrak before choosing a replacement service; the booked Vermonter ticket is not automatically a ticket for any train.',place:'Hartford Union Station',cost:'Booked'},
-   {"time": "2:15–3:15pm", "title": "Ride from Union Station to Candlewood", "type": "Door-to-door ride", "text": "Request pickup from inside Union Station. Check-in is 3pm. Ask the front desk to hold luggage if you arrive early.", "place": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "origin": "Hartford Union Station, 1 Union Place, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["hotelCT"]},
-   {"time": "5:15–6:15pm", "title": "Bear’s BBQ · indoor dinner", "type": "Door-to-door ride", "text": "Ride to dinner and request the onward or return ride before stepping outside. Use delivery to the hotel if you want to avoid two short rides.", "place": "Bear’s Smokehouse, 25 Front St, Hartford", "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["bearsMenu"], "meal": "bears"},
-   {"time": "6:15pm onward · optional", "title": "College Night at PeoplesBank Arena", "type": "Door-to-door ride", "text": "Game at 7pm. If going, request a ride to the arena and another back to Candlewood after the game. The $20 all-in offer and seat availability are subject to checkout. The $3 hot dog promotion runs through first intermission.", "place": "PeoplesBank Arena, 1 Civic Center Plaza, Hartford", "origin": "Bear’s Smokehouse, 25 Front St, Hartford", "mode": "driving", "cost": "Ticket and up to two additional ride quotes", "sources": ["wolfGame", "wolfOffer", "wolfDeals"]},
-   {"time": "After dinner or the game", "title": "Ride back to Candlewood", "type": "Door-to-door ride", "text": "Set the origin to Bear’s if you skip hockey. Confirm the pickup point while still inside.", "place": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "origin": "PeoplesBank Arena, 1 Civic Center Plaza, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride"},
-   {"time": "11am–8pm · optional", "title": "Winterfest rink", "type": "Outdoor event", "text": "Free skating and rentals. Treat this as a short optional visit only if you want time outside. Use curb pickup and drop-off, and skip it if you would rather stay warm.", "place": "Winterfest Hartford, Bushnell Park", "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "mode": "driving", "cost": "Free event; rides extra", "sources": ["winterfest"]}
-  ]
- },
-
- {
-  "id": "dec-12",
-  "date": "Sat, Dec 12",
-  "city": "Hartford",
-  "title": "Museum and indoor holiday market",
-  "sub": "Use direct rides between the Wadsworth, lunch and Winterfair.",
-  "walk": "Door-to-door rides",
-  "budget": [95, 153],
-  "label": "Museum ticket received",
-  "route": "Candlewood → Wadsworth → lunch → Winterfair → Salute → Candlewood",
-  "food": ["bloom", "salute"],
-  "note": "Buy breakfast supplies for the suite or order breakfast. Keep the ticket email for the Wadsworth.",
-  stops:[
-   {"time": "8:00–9:15am", "title": "Breakfast in the suite", "type": "Hotel", "text": "Use groceries in the suite kitchen, or order breakfast.", "place": "Candlewood Suites Hartford Downtown, 370 Market St", "cost": "$8–15 planning allowance", "sources": ["hotelCT"]},
-   {"time": "9:35–10:00am", "title": "Ride to the Wadsworth", "type": "Door-to-door ride", "text": "Use the museum entrance confirmed for your drop-off.", "place": "Wadsworth Atheneum, 600 Main St, Hartford", "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["wadsFestival"]},
-   {"time": "10:00–11:45am", "title": "Wadsworth · Festival of Trees and Traditions", "type": "Ticket received", "text": "Use your $0 Dec 12 general admission ticket. Saturday family activities run 10am–2pm. Visit the shop while you are inside.", "place": "Wadsworth Atheneum, 600 Main St, Hartford", "cost": "$0 admission", "sources": ["wadsFestival", "wads"]},
-   {"time": "11:45am–12:15pm · optional", "title": "Connecticut mug stop", "type": "Door-to-door ride", "text": "Use the Marriott entrance for the lobby Starbucks. Check stock before adding this ride. Skip the stop if stock is unavailable.", "place": "Hartford Marriott Downtown, 200 Columbus Blvd, Hartford", "origin": "Wadsworth Atheneum, 600 Main St, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["starbucksCT"]},
-   {"time": "12:20–1:15pm", "title": "Ride to lunch", "type": "Door-to-door ride", "text": "If you are at the Marriott, request pickup there. Use the nearest legal curb drop-off on Pratt Street or choose delivery if pedestrian access adds an outdoor walk.", "place": "Bloom Bake Shop, 80 Pratt St, Hartford", "origin": "Wadsworth Atheneum, 600 Main St, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["bloomMenu", "bloomCoffee"], "meal": "bloom"},
-   {"time": "1:25–2:35pm", "title": "Winterfair inside Union Station", "type": "Door-to-door ride", "text": "Request drop-off at the Great Hall entrance. The organizer lists 11am–4pm. Check admission details before paying for a ride.", "place": "Hartford Union Station, 1 Union Place, Hartford", "origin": "Bloom Bake Shop, 80 Pratt St, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride", "sources": ["winterfair"]},
-   {"time": "Noon–6pm · optional", "title": "McDonald’s of New England pop-up", "type": "Outdoor event", "text": "The organizer lists a Saturday pop-up at Winterfest, with menu and prices to check on site. Keep Winterfair as the warm default. Choose curb drop-off only if you want a short outdoor stop.", "place": "Winterfest Hartford, Bushnell Park", "origin": "Hartford Union Station, 1 Union Place, Hartford", "mode": "driving", "cost": "Food and ride prices vary", "sources": ["winterfest"]},
-   {"time": "4:50–6:40pm", "title": "Salute dinner and ride back", "type": "Door-to-door ride", "text": "Reserve 5:30pm if you want a fixed table. If you return to Candlewood after Winterfair, request pickup from the hotel. Request your return ride to Candlewood from inside Salute.", "place": "Salute, 100 Trumbull St, Hartford", "origin": "Hartford Union Station, 1 Union Place, Hartford", "mode": "driving", "cost": "Dinner plus two city rides", "sources": ["salute"], "meal": "salute"},
-   {"time": "7:30pm · optional", "title": "Winter Wonderland Cabaret", "type": "Ticketed alternative", "text": "One-night holiday cabaret in the Hartford Stage lobby. Choose it only if seats and pricing work, and request rides both ways.", "place": "Hartford Stage, 50 Church St, Hartford", "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "mode": "driving", "cost": "Ticket and rides extra", "sources": ["cabaretCT"]}
-  ]
- },
- {
-  "id": "dec-13",
-  "date": "Sun, Dec 13",
-  "city": "Hartford",
-  "title": "Food hall and an indoor holiday outing",
-  "sub": "A warm Sunday with an early return to pack.",
-  "walk": "Door-to-door rides",
-  "budget": [68, 122],
-  "label": "Indoor Sunday",
-  "route": "Candlewood → Parkville Market → optional theater or Glow → Candlewood",
-  "food": ["parkville"],
-  "note": "Choose one afternoon event. Leave time to confirm Monday’s pre-dawn pickup.",
-  stops:[
-   {"time": "8:30–10:15am", "title": "Breakfast and Monday ride check", "type": "Hotel", "text": "Use the suite kitchen or order breakfast. Confirm a direct airport pickup for 5am Monday, including pickup address and current quote.", "place": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "cost": "$8–15 breakfast planning allowance", "sources": ["hotelCT"]},
-   {"time": "11:15am–1:00pm", "title": "Ride to Parkville Market", "type": "Door-to-door ride", "text": "Use the main entrance for curb drop-off. Eat inside and request your next ride before leaving.", "place": "Parkville Market, 1400 Park St, Hartford", "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "mode": "driving", "cost": "Budget $10–18 per short city ride", "meal": "parkville"},
-   {"time": "1:10–4:15pm · optional", "title": "A Christmas Carol at Hartford Stage", "type": "Door-to-door ride", "text": "The published Sunday matinee starts at 2pm. Check ticket price and availability. Choose this or Glow Hartford.", "place": "Hartford Stage, 50 Church St, Hartford", "origin": "Parkville Market, 1400 Park St, Hartford", "mode": "driving", "cost": "Ticket plus city rides", "sources": ["stageCT"]},
-   {"time": "1:15–4:00pm · optional", "title": "Glow Hartford at the Convention Center", "type": "Door-to-door ride", "text": "Indoor holiday lights and market. The organizer lists Sunday timed entries from noon. A 2pm ticket fits after lunch. Choose this or Hartford Stage.", "place": "Connecticut Convention Center, 100 Columbus Blvd, Hartford", "origin": "Parkville Market, 1400 Park St, Hartford", "mode": "driving", "cost": "Timed ticket plus city rides", "sources": ["glowCT"]},
-   {"time": "Afternoon · if needed", "title": "Shaving cream backup and hotel return", "type": "Door-to-door ride", "text": "If you missed Providence CVS and the hotel market has no shaving cream, check CVS stock before requesting a ride. Change the pickup origin to the venue you choose. Request another ride back to Candlewood.", "place": "CVS, 150 Washington St, Hartford", "origin": "Connecticut Convention Center, 100 Columbus Blvd, Hartford", "mode": "driving", "cost": "Two short rides plus purchase", "sources": ["cvsCT"]},
-   {"time": "By 5:30–7:30pm", "title": "Return, have dinner and pack", "type": "Hotel", "text": "Request a direct ride back from your final stop. Use delivery or eat in the suite. Set alarms, confirm the 5am pickup and pack portable breakfast.", "place": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "cost": "Dinner, delivery and final ride", "sources": ["hotelCT"]}
-  ]
- },
- {
-  "id": "dec-14",
-  "date": "Mon, Dec 14",
-  "city": "Hartford → home",
-  "title": "Direct ride to Bradley",
-  "sub": "Keep the full airport buffer for your 8am flight.",
-  "walk": "Door-to-door rides",
-  "budget": [80, 128],
-  "label": "8am flight from BDL",
-  "route": "Candlewood → BDL → Houston → Corpus Christi",
-  "food": [],
-  "note": "All airport transfer times below are Eastern. Prebook pickup and wait in the hotel lobby.",
-  stops:[
-   {"time": "5:00–6:00am ET", "title": "Prearranged taxi or rideshare to Bradley", "type": "Door-to-door ride", "text": "Plan for 5am pickup and terminal arrival by 6am. If your driver cancels, request a second direct ride from the lobby. A separately arranged ride to Union Station and the 5:00am 30X arriving at 5:33am is a cheaper option only if coordinated in advance.", "place": "Bradley International Airport, Terminal A", "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford", "mode": "driving", "cost": "Direct ride planning allowance $50–90; optional 30X $1.75 plus ride to station", "sources": ["hotelCT", "flyer", "ct"]},
-   {"time": "By 6:00am ET", "title": "Terminal A, security and breakfast", "type": "Airport", "text": "Have your ID and boarding pass ready. Eat your portable breakfast or allow time to buy something after security.", "place": "Bradley International Airport, Terminal A", "cost": "$8–12 airport breakfast allowance"},
-   {time:'8:00am ET–11:07am CT',title:'UA413 · Bradley → Houston',type:'Booked travel',duration:'4h07 elapsed',text:'The itinerary’s 8am departure is Eastern and 11:07am arrival is Central. Find your next gate immediately at IAH: the connection is only 58 minutes. Aircraft and operating-carrier details can change; use the United app for current assignments.',cost:'Booked · flight fare not supplied'},
-   {time:'12:05–1:16pm CT',title:'UA4049 · Houston → Corpus Christi',type:'Booked travel',duration:'1h11',text:'Board at IAH for the 12:05pm departure; arrive CRP 1:16pm Central. Allow $12–20 for lunch or a snack after reaching the gate or arriving home. Airline times remain the supplied reservation times until checked in United.',place:'Corpus Christi International Airport',cost:'Lunch allowance $12–20',shot:'A window view and one quiet closing frame. Keep your boarding pass and personal screens private.'}
-  ]
- },
+  {
+    "id": "dec-09",
+    "date": "Wed, Dec 9",
+    "city": "Providence",
+    "title": "Arrive and settle in",
+    "sub": "A warm arrival after three flights.",
+    "walk": "Short walks at stops",
+    "budget": [
+      48,
+      68
+    ],
+    "label": "Arrival day",
+    "route": "PVD → Providence Station → CVS at Providence Place → Kennedy Plaza → Hilton",
+    "food": [
+      "barley"
+    ],
+    "note": "Buy shaving cream this afternoon as part of your arrival. Local times are Eastern after you land.",
+    "stops": [
+      {
+        "time": "3:20am CT",
+        "title": "Arrive at Corpus Christi airport",
+        "type": "Booked travel",
+        "duration": "2-hour airport buffer",
+        "text": "Target arrival for the supplied 5:20am flight. Arrange transport the night before. Have your sandwich and coffee at home; no Corpus Christi breakfast purchase is budgeted.",
+        "place": "Corpus Christi International Airport",
+        "cost": "Breakfast at home · $0 trip spending",
+        "shot": "Film your bag and the departures board only after checking that no booking code, barcode, or ID is visible."
+      },
+      {
+        "time": "5:20am–3:34pm",
+        "title": "CRP → Houston → Chicago → Providence",
+        "type": "Booked travel",
+        "duration": "All airport times local",
+        "text": "UA4187: CRP 5:20am → IAH 6:29am. UA547: IAH 7:20am → ORD 10:10am. UA4664: ORD 11:59am → PVD 3:34pm. Houston connection 51 minutes; Chicago 1h49. Go directly to your next gate at IAH. Buy lunch at ORD after finding the gate; allow $15–20.",
+        "cost": "Flights booked · fare not supplied",
+        "shot": "Window view and a short terminal establishing shot. Keep strangers, boarding passes, and personal screens out of frame."
+      },
+      {
+        "time": "4:08pm or 4:53pm",
+        "title": "RIPTA 66 from PVD to Providence Station",
+        "type": "Public transit",
+        "text": "Board Route 66 toward Providence Station at TF Green Airport (Arrivals). The 4:08pm trip reaches Park Row West at 4:35pm; take it only if you have your bags. The 4:53pm trip reaches Park Row West at 5:20pm. The next published trip is 5:44pm → 6:05pm. Stay on past Kennedy Plaza for this first stop.",
+        "place": "Providence Station, 100 Gaspee St, Providence",
+        "cost": "$2 with Wave or exact cash",
+        "sources": [
+          "riptaFeed",
+          "wave"
+        ],
+        "origin": "Rhode Island T. F. Green International Airport",
+        "mode": "transit"
+      },
+      {
+        "time": "4:45–5:10pm or 5:30–5:55pm",
+        "title": "Buy shaving cream at CVS · Providence Place",
+        "type": "Itinerary stop",
+        "text": "Use the Francis Street entrance and allow roughly 5–10 minutes from Park Row West to the mall, then follow the indoor directory to CVS #1010. Buy travel-size shaving cream in the retail section. Aim to finish before 7pm; CVS’s locator lists an 8pm retail close. For a significant flight delay, check CVS at 291 Thayer Street, which CVS lists with later retail hours. From Kennedy Plaza take Route 1 or 40 to Tunnel & Thayer if service is running, then return downtown for 27 or 28 to La Salle Square.",
+        "place": "CVS, 39 Providence Place, Providence",
+        "cost": "Shelf price and stock vary",
+        "sources": [
+          "cvsRI",
+          "mall",
+          "riptaFeed"
+        ]
+      },
+      {
+        "time": "5:17pm or 6:03pm",
+        "title": "Bus from the mall to Kennedy Plaza",
+        "type": "Public transit",
+        "text": "Use the Providence Place Mall stop (017040) toward downtown. Scheduled options after shopping include the 5:17pm Route 50 arriving 5:23pm and the 6:03pm Route 56 arriving 6:09pm. Use live departures if shopping runs longer.",
+        "place": "Kennedy Plaza, Providence",
+        "cost": "Wave rides within 60 minutes of first tap are included; otherwise $2",
+        "sources": [
+          "riptaFeed",
+          "wave"
+        ],
+        "origin": "CVS, 39 Providence Place, Providence",
+        "mode": "transit"
+      },
+      {
+        "time": "5:30pm or 6:15pm",
+        "title": "Bus to La Salle Square by the Hilton",
+        "type": "Public transit",
+        "text": "At Kennedy Plaza Stop W take the next outbound 27 or 28 to La Salle Square (Broadway before Service Rd). The 5:30pm 28 arrives at 5:33pm; the 6:15pm 27 arrives at 6:17pm. From La Salle Square allow about 2–5 minutes to the Hilton entrance. Check in and have dinner indoors.",
+        "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence",
+        "cost": "Wave transfer window applies; $6 daily cap",
+        "sources": [
+          "riptaFeed",
+          "wave",
+          "hotelRI"
+        ],
+        "origin": "Kennedy Plaza, Providence",
+        "mode": "transit"
+      }
+    ]
+  },
+  {
+    "id": "dec-10",
+    "date": "Thu, Dec 10",
+    "city": "Providence",
+    "title": "Providence indoors",
+    "sub": "State House if confirmed, Providence Place, student lunch and RISD.",
+    "walk": "Short walks at stops",
+    "budget": [
+      46,
+      66
+    ],
+    "label": "Museum evening",
+    "route": "Hilton → State House → Providence Place → Thayer Street → RISD → Hilton",
+    "food": [
+      "east-pockets",
+      "trinity"
+    ],
+    "note": "Take buses between neighborhoods and wait indoors where practical. Shaving cream is scheduled for Wednesday.",
+    "stops": [
+      {
+        "time": "8:15–9:15am",
+        "title": "Breakfast at the hotel",
+        "type": "Food",
+        "text": "Ask about the $10 food-and-beverage credit and eligibility. Budget breakfast if it does not apply.",
+        "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence",
+        "cost": "$8–15 planning allowance",
+        "sources": [
+          "hotelRI"
+        ]
+      },
+      {
+        "time": "9:05–10:00am",
+        "title": "Bus to your confirmed State House tour",
+        "type": "Public transit",
+        "text": "From La Salle Square (Broadway opposite Atwells), aim for the 9:10am Route 28, reaching Kennedy Plaza Stop W at 9:13am. Transfer to the 9:25am Route 56 at Stop V and get off at Gaspee & Smith at 9:28am. Use the Smith Street entrance and allow time for security before the 10–11am tour.",
+        "place": "Rhode Island State House, 82 Smith St, Providence",
+        "cost": "$2 Wave fare within the transfer window",
+        "sources": [
+          "riptaFeed",
+          "wave",
+          "statehouse"
+        ],
+        "origin": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence",
+        "mode": "transit"
+      },
+      {
+        "time": "11:05am–noon",
+        "title": "Providence Place · Rhode Island mug",
+        "type": "Itinerary stop",
+        "text": "From the State House, use the next downtown 50, 56 or 57 that serves Providence Place Mall, or keep this optional if the bus wait is long. Check Starbucks while inside. The shaving cream errand is on Wednesday.",
+        "place": "Providence Place, Providence",
+        "cost": "Mug allowance $21–27; bus fare counts toward Wave cap",
+        "sources": [
+          "mall",
+          "starbucksRI",
+          "riptaFeed"
+        ]
+      },
+      {
+        "time": "Noon–1:45pm",
+        "title": "Bus to East Side Pockets for lunch",
+        "type": "Public transit",
+        "text": "Take a downtown 50, 56 or 57 from Providence Place back to Kennedy Plaza. At the plaza take Route 1 or 40 toward the East Side, get off at Tunnel & Thayer and use the short walk to the restaurant.",
+        "place": "East Side Pockets, 278 Thayer St, Providence",
+        "cost": "Wave $2 per hour of rides, $6 daily cap",
+        "sources": [
+          "riptaFeed",
+          "wave",
+          "pocketsHours"
+        ],
+        "origin": "Providence Place, Providence",
+        "mode": "transit",
+        "meal": "east-pockets"
+      },
+      {
+        "time": "4:35–7:00pm",
+        "title": "Bus down College Hill to free RISD evening",
+        "type": "Public transit",
+        "text": "Spend the afternoon indoors or take a hotel break. From Thayer, use a downtown 1 or 40 to Tunnel before S Main and continue to the North Main entrance. If starting at the Hilton, use 27 or 28 to Kennedy Plaza and Route 1 or 40 eastbound to Tunnel after S Main. Free admission begins at 5pm.",
+        "place": "RISD Museum, 20 North Main St, Providence",
+        "cost": "Free admission; Wave daily cap $6",
+        "sources": [
+          "riptaFeed",
+          "wave",
+          "risd"
+        ],
+        "origin": "Tunnel & Thayer, Providence",
+        "mode": "transit"
+      },
+      {
+        "time": "7:00–8:00pm",
+        "title": "Bus back to the hotel",
+        "type": "Public transit",
+        "text": "Take a downtown tunnel bus to Kennedy Plaza, then outbound 27 or 28 from Stop W to La Salle Square. Wait in the museum until your bus is approaching when possible. Eat at the Hilton or order food after returning.",
+        "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence",
+        "cost": "Wave daily cap $6",
+        "sources": [
+          "riptaFeed",
+          "wave"
+        ],
+        "origin": "RISD Museum, 20 North Main St, Providence",
+        "mode": "transit"
+      },
+      {
+        "time": "Afternoon · optional",
+        "title": "Goodwill bins if you want a longer bus outing",
+        "type": "Itinerary stop",
+        "text": "The existing outlet is open Thursday 9am–6pm. Use the transit directions to check the live route and final stop-to-door distance. Swap this for the College Hill afternoon only if the bus and walking conditions work.",
+        "place": "Goodwill Outlet, 100 Houghton St, Providence",
+        "cost": "Wave daily cap $6; purchases separate",
+        "sources": [
+          "goodwillBins",
+          "riptaFeed"
+        ],
+        "origin": "Kennedy Plaza, Providence",
+        "mode": "transit"
+      }
+    ]
+  },
+  {
+    "id": "dec-11",
+    "date": "Fri, Dec 11",
+    "city": "Providence → Hartford",
+    "title": "Train day, then downtown Hartford",
+    "sub": "Preserve the booked trains and stay warm during the transfer.",
+    "walk": "Short walks at stops",
+    "budget": [
+      30,
+      53
+    ],
+    "label": "Booked rail",
+    "route": "Hilton → RIPTA 28/66 → Providence Station → Amtrak → Hartford Route 38C → Candlewood",
+    "food": [
+      "bears"
+    ],
+    "note": "Preserve both booked trains. Friday local buses use the downtown Hartford hotel.",
+    "stops": [
+      {
+        "time": "7:30–8:30am",
+        "title": "Breakfast and early checkout",
+        "type": "Hotel",
+        "text": "Eat, pack and leave the lobby in time for the 8:40am bus.",
+        "place": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence",
+        "cost": "$8–15 breakfast allowance",
+        "sources": [
+          "hotelRI"
+        ]
+      },
+      {
+        "time": "8:35–9:10am",
+        "title": "RIPTA 28 → 66 to Providence Station",
+        "type": "Public transit",
+        "text": "Board the 8:40am Route 28 at La Salle Square (Broadway opposite Atwells). It reaches Kennedy Plaza Stop W at 8:43am. At Stop Y take the 9:00am Route 66 toward Providence Station and get off at Park Row West at 9:05am. If the transfer is disrupted, check northbound 50 or 56 to Gaspee at Providence Station. Be inside by 9:30am.",
+        "place": "Providence Station, 100 Gaspee St, Providence",
+        "cost": "$2 Wave fare for both scheduled buses within 60 minutes",
+        "sources": [
+          "riptaFeed",
+          "wave"
+        ],
+        "origin": "Hilton Garden Inn Providence Downtown Convention Center, 21 Atwells Ave, Providence",
+        "mode": "transit"
+      },
+      {
+        "time": "10:01–11:56am",
+        "title": "Northeast Regional 93",
+        "type": "Booked travel",
+        "duration": "Providence → New Haven",
+        "text": "Board your reserved coach train. Keep the Amtrak eTicket available in the app and carry ID. Confirm the track from station displays; track numbers are not fixed in this plan.",
+        "cost": "Booked · $93 total for both train segments",
+        "shot": "Window scenery and a train exterior after you have confirmed boarding. Never film ticket QR codes."
+      },
+      {
+        "time": "11:56am–1:36pm",
+        "title": "Stay inside New Haven Union Station",
+        "type": "Connection",
+        "duration": "1h40 protected connection",
+        "text": "Use the restroom, eat a station sandwich or packed lunch, and check the departure board. Allow $10–15 for lunch. Be ready around 1:05pm and follow boarding announcements for train 56. Do not travel downtown for pizza during this connection.",
+        "place": "New Haven Union Station",
+        "cost": "Lunch allowance $10–15"
+      },
+      {
+        "time": "1:36–2:14pm",
+        "title": "Vermonter 56 to Hartford",
+        "type": "Booked travel",
+        "duration": "38 min",
+        "text": "Remain with your bags and get ready before Hartford Union Station. If train 93 runs late, contact Amtrak before choosing a replacement service; the booked Vermonter ticket is not automatically a ticket for any train.",
+        "place": "Hartford Union Station",
+        "cost": "Booked"
+      },
+      {
+        "time": "2:35–3:00pm",
+        "title": "Route 38C from Union Station to Candlewood",
+        "type": "Public transit",
+        "text": "Wait inside Hartford Union Station. Board the 2:35pm 38C marked CTtransit at Union Place and get off at Market St at Pequot St at 2:43pm. Backup 2:55 → 3:03pm. Allow a short walk along Market Street to 370 Market St. Check-in starts at 3pm.",
+        "place": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "cost": "$1.75 local fare or $3.50 all-day pass",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "hotelCT"
+        ],
+        "origin": "Hartford Union Station, 1 Union Place, Hartford",
+        "mode": "transit"
+      },
+      {
+        "time": "4:45–6:20pm",
+        "title": "Bus downtown for Winterfest and dinner",
+        "type": "Public transit",
+        "text": "Take the 4:46pm Route 38 from Market St at Travelers toward Union Station and get off at Central Row at Main St. Winterfest is optional given the outdoor block. For dinner, use the closest open downtown stop and head inside Bear’s at 25 Front St. Return on 38C from Main St at Atheneum Sq at 6:40pm to Market St at Pequot at 6:43pm, or use the hockey option below.",
+        "place": "Bear’s Smokehouse, 25 Front St, Hartford",
+        "cost": "Friday local pass or $1.75 per two-hour window",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "winterfest",
+          "bearsMenu"
+        ],
+        "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "mode": "transit",
+        "meal": "bears"
+      },
+      {
+        "time": "7pm · optional",
+        "title": "Wolf Pack College Night",
+        "type": "Itinerary stop",
+        "text": "Use indoor time at the arena. For the return, take Route 42 northbound from Main St at opp Church St at 10:45pm and get off at Main St at Dunkin Donuts Park at 10:46pm. A later pair is 11:45 → 11:46pm. There is still a short walk to Candlewood; skip hockey if you want to use the earlier 38C closer to the hotel. Check departures before entering the arena.",
+        "place": "PeoplesBank Arena, 1 Civic Center Plaza, Hartford",
+        "cost": "Ticket extra; $3 hot dogs through first intermission",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "wolfGame",
+          "wolfOffer",
+          "wolfDeals"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dec-12",
+    "date": "Sat, Dec 12",
+    "city": "Hartford",
+    "title": "Museum and indoor holiday market",
+    "sub": "Use Route 38 between Candlewood, the Wadsworth and Winterfair.",
+    "walk": "Short walks at stops",
+    "budget": [
+      62,
+      90
+    ],
+    "label": "Museum ticket received",
+    "route": "Candlewood → Route 38 → Wadsworth → Winterfair → Route 38C → Candlewood",
+    "food": [
+      "bloom",
+      "salute"
+    ],
+    "note": "Use Route 38 around the downtown core. Combine nearby indoor stops so short walks substitute for transfers only within the same block.",
+    "stops": [
+      {
+        "time": "8:00–9:15am",
+        "title": "Breakfast in the suite",
+        "type": "Hotel",
+        "text": "Use groceries in the suite kitchen, or order breakfast.",
+        "place": "Candlewood Suites Hartford Downtown, 370 Market St",
+        "cost": "$8–15 planning allowance",
+        "sources": [
+          "hotelCT"
+        ]
+      },
+      {
+        "time": "9:40–10:00am",
+        "title": "Route 38 to the Wadsworth",
+        "type": "Public transit",
+        "text": "Board the 9:46am Route 38 at Market St at Travelers. Get off at Central Row at Main St at 9:49am and allow a few minutes to the museum entrance.",
+        "place": "Wadsworth Atheneum, 600 Main St, Hartford",
+        "cost": "$1.75 or $3.50 local all-day pass",
+        "sources": [
+          "ctSchedule",
+          "ct"
+        ],
+        "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "mode": "transit"
+      },
+      {
+        "time": "10:00–11:45am",
+        "title": "Wadsworth · Festival of Trees and Traditions",
+        "type": "Ticket received",
+        "text": "Use your $0 Dec 12 general admission ticket. Saturday family activities run 10am–2pm. Visit the shop while you are inside.",
+        "place": "Wadsworth Atheneum, 600 Main St, Hartford",
+        "cost": "$0 admission",
+        "sources": [
+          "wadsFestival",
+          "wads"
+        ]
+      },
+      {
+        "time": "11:45am–12:30pm",
+        "title": "Lunch downtown",
+        "type": "Itinerary stop",
+        "text": "Stay near the museum for lunch or use a nearby café. Bloom Bake Shop is an optional café if the few blocks of walking are comfortable. Check mug availability before adding the Marriott stop.",
+        "place": "Downtown Hartford",
+        "cost": "Lunch and optional mug purchase",
+        "sources": [
+          "bloomMenu",
+          "starbucksCT"
+        ]
+      },
+      {
+        "time": "12:45–2:40pm",
+        "title": "Route 38 to Winterfair inside Union Station",
+        "type": "Public transit",
+        "text": "Board the 12:49pm Route 38 from Central Row at Main St to Union Station, arriving at 12:55pm. Winterfair is inside the Great Hall. For a direct hotel return, board the 2:35pm 38C at Union Place and get off at Market St at Pequot at 2:43pm.",
+        "place": "Hartford Union Station, 1 Union Place, Hartford",
+        "cost": "Covered by local day pass",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "winterfair"
+        ],
+        "origin": "Wadsworth Atheneum, 600 Main St, Hartford",
+        "mode": "transit"
+      },
+      {
+        "time": "Noon–6pm · optional",
+        "title": "Winterfest McDonald’s pop-up",
+        "type": "Itinerary stop",
+        "text": "This event is outdoors at Bushnell Park. Keep the indoor market as the main stop; visit the pop-up only if you are comfortable with the short walk from Union Station and being outside.",
+        "place": "Winterfest Hartford, Bushnell Park",
+        "cost": "Food prices vary",
+        "sources": [
+          "winterfest"
+        ]
+      },
+      {
+        "time": "5:15–7:05pm",
+        "title": "Salute dinner and bus home",
+        "type": "Public transit",
+        "text": "If returning downtown from Candlewood for dinner, check Route 38 from Market St at Travelers to Central Row. Salute is at 100 Trumbull. Return on the 7:00pm 38C from Main St at Atheneum Sq to Market St at Pequot at 7:03pm. Wait inside until departure time approaches.",
+        "place": "Salute, 100 Trumbull St, Hartford",
+        "cost": "Dinner plus local fare or day pass",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "salute"
+        ],
+        "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "mode": "transit",
+        "meal": "salute"
+      },
+      {
+        "time": "7:30pm · optional",
+        "title": "Winter Wonderland Cabaret",
+        "type": "Itinerary stop",
+        "text": "One-night ticketed cabaret at Hartford Stage. Check the last nearby bus before buying a ticket. Late buses from Main St at opp Church St serve the Dunkin Donuts Park stop with a short final walk to Candlewood.",
+        "place": "Hartford Stage, 50 Church St, Hartford",
+        "cost": "Ticket extra; day pass covers local buses",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "cabaretCT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dec-13",
+    "date": "Sun, Dec 13",
+    "city": "Hartford",
+    "title": "Food hall and an indoor holiday outing",
+    "sub": "A warm Sunday with an early return to pack.",
+    "walk": "Short walks at stops",
+    "budget": [
+      43,
+      60
+    ],
+    "label": "Indoor Sunday",
+    "route": "Candlewood → Route 38 → Route 31 → Parkville Market → downtown event → 38C home",
+    "food": [
+      "parkville"
+    ],
+    "note": "Use the 11:30am Route 31 to make the 2pm show possible. Leave time to check the Monday bus alerts.",
+    "stops": [
+      {
+        "time": "8:30–10:45am",
+        "title": "Breakfast and the airport bus check",
+        "type": "Itinerary stop",
+        "text": "Use the suite kitchen or order breakfast. Save the stops and check CTtransit alerts for Monday’s 4:46am Route 38 and 5am Bradley Flyer.",
+        "place": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "cost": "$8–15 breakfast allowance",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "hotelCT"
+        ]
+      },
+      {
+        "time": "11:20am–noon",
+        "title": "Route 38 → 31 to Parkville Market",
+        "type": "Public transit",
+        "text": "Take the 11:21am Route 38 from Market St at Travelers to Central Row at Main St at 11:24am. Transfer to the 11:30am Route 31 to Charter Oak Marketplace at Main St at Pearl St. Get off at Park St at opp Bartholomew Ave at 11:42am, then make the short walk to the market.",
+        "place": "Parkville Market, 1400 Park St, Hartford",
+        "cost": "$1.75 two-hour fare or $3.50 all-day pass",
+        "sources": [
+          "ctSchedule",
+          "ct"
+        ],
+        "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "mode": "transit"
+      },
+      {
+        "time": "11:50am–1:15pm",
+        "title": "Lunch inside Parkville Market",
+        "type": "Itinerary stop",
+        "text": "Eat inside and check the inbound 31 before leaving for the afternoon event.",
+        "place": "Parkville Market, 1400 Park St, Hartford",
+        "cost": "Lunch allowance $16–24",
+        "sources": [],
+        "meal": "parkville"
+      },
+      {
+        "time": "1:25–1:40pm",
+        "title": "Route 31 back downtown",
+        "type": "Public transit",
+        "text": "Board the 1:25pm downtown Route 31 at Park St at Parkville Station and ride to Main St at 750 Main St at 1:40pm. Allow a short walk to your chosen venue; choose a later Glow entry if the connection is delayed.",
+        "place": "750 Main St, Hartford",
+        "cost": "Covered by the local day pass",
+        "sources": [
+          "ctSchedule",
+          "ct"
+        ],
+        "origin": "Parkville Market, 1400 Park St, Hartford",
+        "mode": "transit"
+      },
+      {
+        "time": "2:00pm · choose one",
+        "title": "A Christmas Carol or Glow Hartford",
+        "type": "Itinerary stop",
+        "text": "Hartford Stage’s matinee is at 2pm at 50 Church St. Glow Hartford has timed entries at the Connecticut Convention Center, 100 Columbus Blvd. Pick one indoor event and check ticket availability before committing.",
+        "place": "Downtown Hartford",
+        "cost": "Optional ticket extra",
+        "sources": [
+          "stageCT",
+          "glowCT"
+        ]
+      },
+      {
+        "time": "4:14pm or 4:49pm",
+        "title": "Route 38C back to Candlewood",
+        "type": "Public transit",
+        "text": "Board 38C at Main St at Atheneum Sq for Market St at Pequot. The two scheduled departures arrive at 4:17pm and 4:52pm. If the event runs late, check the next live departure. Return to the hotel for dinner and packing.",
+        "place": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "cost": "Covered by local day pass",
+        "sources": [
+          "ctSchedule",
+          "ct"
+        ],
+        "origin": "Main St at Atheneum Square, Hartford",
+        "mode": "transit"
+      }
+    ]
+  },
+  {
+    "id": "dec-14",
+    "date": "Mon, Dec 14",
+    "city": "Hartford → home",
+    "title": "Public buses to Bradley",
+    "sub": "Keep the full airport buffer for your 8am flight.",
+    "walk": "Short walks at stops",
+    "budget": [
+      32,
+      44
+    ],
+    "label": "8am flight from BDL",
+    "route": "Candlewood → Route 38 → Union Station → Bradley Flyer 30X → BDL",
+    "food": [],
+    "note": "The published bus transfer is five minutes. Leave a backup margin and verify both trips before bed.",
+    "stops": [
+      {
+        "time": "4:40–5:33am ET",
+        "title": "Route 38 → Bradley Flyer 30X",
+        "type": "Public transit",
+        "text": "Be at Market St at Travelers before the 4:46am Route 38 to Union Station. It is scheduled at Union Place at 4:55am. At the same station stop, board the 5:00am 30X marked Bradley International Airport. Terminal A arrival is 5:33am. The transfer is tight. To eliminate that connection, use the direct walk to Union Station only if you can safely manage about 15–20 minutes outside, and arrive by 4:45am. If missed, the 5:40am 30X arrives at 6:13am, 13 minutes past the planned airport arrival. Check live service and alerts before leaving.",
+        "place": "Bradley International Airport, Terminal A",
+        "cost": "$1.75 two-hour local fare for the scheduled connection",
+        "sources": [
+          "ctSchedule",
+          "ct",
+          "flyer",
+          "hotelCT"
+        ],
+        "origin": "Candlewood Suites Hartford Downtown, 370 Market St, Hartford",
+        "mode": "transit"
+      },
+      {
+        "time": "By 6:00am ET",
+        "title": "Terminal A, security and breakfast",
+        "type": "Airport",
+        "text": "Have your ID and boarding pass ready. Eat your portable breakfast or allow time to buy something after security.",
+        "place": "Bradley International Airport, Terminal A",
+        "cost": "$8–12 airport breakfast allowance"
+      },
+      {
+        "time": "8:00am ET–11:07am CT",
+        "title": "UA413 · Bradley → Houston",
+        "type": "Booked travel",
+        "duration": "4h07 elapsed",
+        "text": "The itinerary’s 8am departure is Eastern and 11:07am arrival is Central. Find your next gate immediately at IAH: the connection is only 58 minutes. Aircraft and operating-carrier details can change; use the United app for current assignments.",
+        "cost": "Booked · flight fare not supplied"
+      },
+      {
+        "time": "12:05–1:16pm CT",
+        "title": "UA4049 · Houston → Corpus Christi",
+        "type": "Booked travel",
+        "duration": "1h11",
+        "text": "Board at IAH for the 12:05pm departure; arrive CRP 1:16pm Central. Allow $12–20 for lunch or a snack after reaching the gate or arriving home. Airline times remain the supplied reservation times until checked in United.",
+        "place": "Corpus Christi International Airport",
+        "cost": "Lunch allowance $12–20",
+        "shot": "A window view and one quiet closing frame. Keep your boarding pass and personal screens private."
+      }
+    ]
+  }
 ];
 const FLIGHTS = [
  ['Dec 9','UA4187','CRP','5:20am CT','IAH','6:29am CT','1h09','GoJet · CRJ550','51m at IAH'],
@@ -294,15 +777,11 @@ const BUDGET_DAYS = [
       ]
     ],
     "bus": [
-      0,
-      0
+      4,
+      6
     ],
-    "busNote": "Direct PVD pickup",
-    "note": "Breakfast at home; ORD lunch, arrival dinner and a coffee/snack.",
-    "ride": [
-      30,
-      45
-    ]
+    "busNote": "RIPTA 66 and downtown connections",
+    "note": "Breakfast at home; ORD lunch, arrival dinner and a coffee/snack."
   },
   {
     "id": "dec-10",
@@ -326,15 +805,11 @@ const BUDGET_DAYS = [
       ]
     ],
     "bus": [
-      0,
-      0
+      4,
+      6
     ],
-    "busNote": "Five to six local rides; optional detours extra",
-    "note": "Ellie’s signature sandwich, East Side Pockets falafel-wrap lunch, Trinity dinner and Ceremony coffee. The $16–20 envelope leaves room above the verified $11 sample online wrap total.",
-    "ride": [
-      50,
-      108
-    ]
+    "busNote": "RIPTA across Providence; Wave cap",
+    "note": "Ellie’s signature sandwich, East Side Pockets falafel-wrap lunch, Trinity dinner and Ceremony coffee. The $16–20 envelope leaves room above the verified $11 sample online wrap total."
   },
   {
     "id": "dec-11",
@@ -358,15 +833,11 @@ const BUDGET_DAYS = [
       ]
     ],
     "bus": [
-      0,
-      0
+      3.75,
+      5.5
     ],
-    "busNote": "Station and evening rides; optional hockey rides extra",
-    "note": "Modest breakfast, station lunch, casual dinner. Hotel credit is not deducted.",
-    "ride": [
-      40,
-      72
-    ]
+    "busNote": "RIPTA 28/66 and Hartford Route 38C",
+    "note": "Modest breakfast, station lunch, casual dinner. Hotel credit is not deducted."
   },
   {
     "id": "dec-12",
@@ -390,15 +861,11 @@ const BUDGET_DAYS = [
       ]
     ],
     "bus": [
-      0,
-      0
+      1.75,
+      3.5
     ],
-    "busNote": "Up to five short rides; skip optional stops to reduce rides",
-    "note": "Breakfast from the suite kitchen or delivery. Food allowances exclude event tickets and rides.",
-    "ride": [
-      50,
-      90
-    ]
+    "busNote": "Hartford Route 38 and 38C",
+    "note": "Breakfast from the suite kitchen or delivery. Food allowances exclude event tickets and rides."
   },
   {
     "id": "dec-13",
@@ -422,15 +889,11 @@ const BUDGET_DAYS = [
       ]
     ],
     "bus": [
-      0,
-      0
+      1.75,
+      3.5
     ],
-    "busNote": "Food hall, one afternoon venue and hotel return",
-    "note": "Breakfast from the suite kitchen or delivery. Food allowances exclude event tickets and rides.",
-    "ride": [
-      30,
-      72
-    ]
+    "busNote": "Hartford Routes 38 and 31",
+    "note": "Breakfast from the suite kitchen or delivery. Food allowances exclude event tickets and rides."
   },
   {
     "id": "dec-14",
@@ -454,14 +917,10 @@ const BUDGET_DAYS = [
       ]
     ],
     "bus": [
-      0,
-      0
+      1.75,
+      1.75
     ],
-    "busNote": "Direct airport ride; request a quote",
-    "note": "Portable breakfast, airport lunch/snacks; dinner at home, outside trip budget.",
-    "ride": [
-      50,
-      90
-    ]
+    "busNote": "Route 38 → 30X to Bradley",
+    "note": "Portable breakfast, airport lunch/snacks; dinner at home, outside trip budget."
   }
 ];
